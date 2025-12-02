@@ -5,7 +5,7 @@ from .kite_broker import KiteBroker
 from config import settings
 
 def get_broker() -> BaseBroker:
-    if settings.broker == "PAPER":
+    if settings.broker.upper() == "PAPER":
         return PaperBroker()
     # default to KITE
     return KiteBroker(

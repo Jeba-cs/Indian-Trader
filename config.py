@@ -1,6 +1,9 @@
 #config.py
 import os
 from dataclasses import dataclass
+from dotenv import load_dotenv
+
+load_dotenv()  # Load .env file
 
 def _b(v, default=False):
     s = str(os.getenv(v, "1" if default else "0")).strip().lower()

@@ -47,29 +47,10 @@ def _agent_pack():
 
 # ---------------- Dashboard ----------------
 with tab_objs[0]:
-    st.subheader("Portfolio Overview")
-    broker = get_broker()
-    try:
-        acct = broker.account_balances()
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Equity", f"{acct['equity']:.2f}")
-        c2.metric("Cash", f"{acct['cash']:.2f}")
-        c3.metric("Buying Power", f"{acct['buying_power']:.2f}")
-        st.caption("Values shown in broker/base currency.")
-    except Exception as e:
-        st.warning(f"Account fetch failed: {e}")
+    from ui.dashboard import render_dashboard
+    render_dashboard()
 
-    st.markdown("### Open Positions")
-    try:
-        pos = broker.list_positions()
-        if pos:
-            df = pd.DataFrame(pos)
-            df = df.rename(columns={"symbol":"Symbol","qty":"Qty","avg_entry_price":"Avg Entry","current_price":"Last"})
-            st.dataframe(df, use_container_width=True, height=380)
-        else:
-            st.info("No open positions.")
-    except Exception as e:
-        st.warning(f"Positions error: {e}")
+    # Positions moved to dashboard module
 
 # ---------------- Stocks ----------------
 with tab_objs[1]:
